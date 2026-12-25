@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="ModuleService/ModuleService.csproj" />
+  <Project Path="Gateway/Gateway.csproj" />
+  <Project Path="EnseignementService/EnseignementService.csproj" />
+  <Project Path="EnseignementService.Tests/EnseignementService.Tests.csproj" />
 </Solution>

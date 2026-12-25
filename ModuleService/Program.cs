@@ -1,9 +1,12 @@
+using System.ClientModel;
 using System.Net.Http.Headers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using ModuleService.Infra;
 using ModuleService.Repositories;
 using ModuleService.Services;
+using OpenAI;
+using OpenAI.Chat;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +27,24 @@ builder.Services.AddHttpClient<IAService>((sp, client) =>
     client.Timeout = TimeSpan.FromSeconds(120);
     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
     client.DefaultRequestHeaders.UserAgent.ParseAdd("ModuleService");
+});
+
+builder.Services.AddSingleton(sp =>
+{
+    var groq = sp.GetRequiredService<IConfiguration>().GetSection("Groq");
+    var apiKey = groq["ApiKey"];
+    if (string.IsNullOrWhiteSpace(apiKey))
+    {
+        apiKey = "missing-groq-api-key";
+    }
+
+    return new ChatClient(
+        model: groq["Model"] ?? string.Empty,
+        credential: new ApiKeyCredential(apiKey),
+        options: new OpenAIClientOptions
+        {
+            Endpoint = new Uri(groq["Url"] ?? string.Empty)
+        });
 });
 
 builder.Services.AddControllers();

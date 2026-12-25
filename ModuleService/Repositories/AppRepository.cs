@@ -22,15 +22,25 @@ namespace ModuleService.Repositories
         // ==========================================
         public void AddCours(Cours cours, long idn)
         {
-            // Note : Si idn correspond à l'ID du Niveau, vous devrez peut-être lier le cours au niveau ici.
-            // Par exemple : cours.Niveau = _context.Niveaux.Find(idn);
+            var niveau = _context.Niveaux.Find(idn);
+            if (niveau != null)
+            {
+                cours.Niveau = niveau;
+            }
             _context.Modules.Add(cours);
             _context.SaveChanges();
         }
 
         public void UpdateCours(Cours cours)
         {
-            _context.Modules.Update(cours);
+            var existing = _context.Modules.FirstOrDefault(m => m.Id == cours.Id);
+            if (existing == null)
+            {
+                return;
+            }
+            existing.Nom = cours.Nom;
+            existing.Description = cours.Description;
+            existing.IdModule = cours.IdModule;
             _context.SaveChanges();
         }
 
@@ -82,7 +92,14 @@ namespace ModuleService.Repositories
 
         public void UpdateChapitre(Chapitre chapitre)
         {
-            _context.Chapitres.Update(chapitre);
+            var existing = _context.Chapitres.FirstOrDefault(c => c.Id == chapitre.Id);
+            if (existing == null)
+            {
+                return;
+            }
+            existing.Nom = chapitre.Nom;
+            existing.Description = chapitre.Description;
+            existing.Contenu = chapitre.Contenu;
             _context.SaveChanges();
         }
 
@@ -123,7 +140,15 @@ namespace ModuleService.Repositories
 
         public void UpdateActivite(Activites activite)
         {
-            _context.Activites.Update(activite);
+            var existing = _context.Activites.FirstOrDefault(a => a.Id == activite.Id);
+            if (existing == null)
+            {
+                return;
+            }
+            existing.Nom = activite.Nom;
+            existing.Description = activite.Description;
+            existing.Type = activite.Type;
+            existing.Contenu = activite.Contenu;
             _context.SaveChanges();
         }
 
@@ -164,7 +189,14 @@ namespace ModuleService.Repositories
 
         public void UpdatePrerequis(Prerequis prerequis)
         {
-            _context.Prerequis.Update(prerequis);
+            var existing = _context.Prerequis.FirstOrDefault(p => p.Id == prerequis.Id);
+            if (existing == null)
+            {
+                return;
+            }
+            existing.Nom = prerequis.Nom;
+            existing.Description = prerequis.Description;
+            existing.Contenu = prerequis.Contenu;
             _context.SaveChanges();
         }
 
